@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Польские флеш-карточки</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <h1>🇵🇱 Польский язык</h1>
+    <p class="subtitle">Нажмите на карточку, чтобы увидеть перевод</p>
+
+    <div class="stats">
+      <span id="counter">1 / 50</span>
+      <span id="score">✅ 0 &nbsp; ❌ 0</span>
+    </div>
+
+    <div class="card-container">
+      <div class="card" id="card" onclick="flipCard()">
+        <div class="card-front">
+          <span class="card-label">Польский</span>
+          <span class="card-word" id="frontWord"></span>
+        </div>
+        <div class="card-back">
+          <span class="card-label">Русский</span>
+          <span class="card-word" id="backWord"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="buttons">
+      <button class="btn btn-wrong" id="btnWrong" onclick="markWord(false)">❌ Не знаю</button>
+      <button class="btn btn-right" id="btnRight" onclick="markWord(true)">✅ Знаю</button>
+    </div>
+
+    <div class="controls">
+      <button class="btn btn-secondary" onclick="prevCard()">← Назад</button>
+      <button class="btn btn-secondary" onclick="shuffleCards()">🔀 Перемешать</button>
+      <button class="btn btn-secondary" onclick="nextCard()">Вперёд →</button>
+    </div>
+
+    <div class="mode-toggle">
+      <label>
+        <input type="checkbox" id="modeToggle" onchange="toggleMode()">
+        Показывать сначала русский
+      </label>
+    </div>
+
+    <div id="results" class="results hidden">
+      <h2>Результаты</h2>
+      <p id="resultsText"></p>
+      <button class="btn btn-secondary" onclick="restart()">🔄 Начать заново</button>
+    </div>
+
+    <button class="btn btn-secondary btn-manage" onclick="togglePanel()">📝 Управление словами</button>
+
+    <div id="wordPanel" class="word-panel hidden">
+      <h2>Управление словами</h2>
+
+      <div class="add-form">
+        <input type="text" id="inputPl" placeholder="Польское слово" autocomplete="off">
+        <input type="text" id="inputRu" placeholder="Русский перевод" autocomplete="off">
+        <button class="btn btn-right" onclick="addWord()">Добавить</button>
+      </div>
+
+      <div class="word-list-controls">
+        <input type="text" id="searchInput" placeholder="Поиск..." oninput="renderWordList()">
+        <button class="btn btn-secondary" onclick="resetWords()">Сбросить к начальным</button>
+      </div>
+
+      <div class="file-controls">
+        <button class="btn btn-secondary" onclick="exportWords()">💾 Скачать словарь</button>
+        <label class="btn btn-secondary file-label">
+          📂 Загрузить словарь
+          <input type="file" id="importFile" accept=".json" onchange="importWords(event)" hidden>
+        </label>
+      </div>
+
+      <ul id="wordList" class="word-list"></ul>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
