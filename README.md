@@ -33,7 +33,23 @@ or
 python3 -m http.server 8000
 ```
 
-Then open `http://localhost:8000` (or the port shown by the server).
+#### Using Podman or Docker
+
+Build the image:
+```bash
+podman build -t simple-flashcards-app .
+# or
+docker build -t simple-flashcards-app .
+```
+
+Run the container:
+```bash
+podman run -d -p 8080:80 --name flashcards simple-flashcards-app
+# or
+docker run -d -p 8080:80 --name flashcards simple-flashcards-app
+```
+
+Then open `http://localhost:8080` (or `http://localhost:8000` if you used python/npx server).
 
 ### Managing words
 
@@ -91,7 +107,23 @@ npx serve .
 python3 -m http.server 8000
 ```
 
-Затем откройте `http://localhost:8000` (или порт, который покажет сервер).
+#### Использование Podman или Docker
+
+Соберите образ:
+```bash
+podman build -t simple-flashcards-app .
+# или
+docker build -t simple-flashcards-app .
+```
+
+Запустите контейнер:
+```bash
+podman run -d -p 8080:80 --name flashcards simple-flashcards-app
+# или
+docker run -d -p 8080:80 --name flashcards simple-flashcards-app
+```
+
+Затем откройте `http://localhost:8080` (или `http://localhost:8000`, если использовали python/npx сервер).
 
 ### Управление словами
 
