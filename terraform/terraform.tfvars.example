@@ -1,8 +1,0 @@
-# Copy to terraform.tfvars and edit. terraform.tfvars is ignored by git.
-
-# Your public IP with /32 (find it with: curl -4 ifconfig.me)
-api_allowed_cidrs = ["203.0.113.7/32"]
-
-# region     = "FRA1"
-# node_size  = "g4s.kube.small"
-# node_count = 2
