@@ -4,3 +4,4 @@ Dockerfile
 .dockerignore
 CONTRIBUTING.md
 README.md
+terraform/
